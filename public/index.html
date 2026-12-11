@@ -1,60 +1,11 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NOSTALGIA 谱面目录 - 雪月</title>
-    <link rel="stylesheet" href="/static/style.css?v=20260527-purple-accent" />
-  </head>
-  <body>
-    <main class="app-shell">
-      <section class="control-panel">
-        <header class="brand">
-          <div>
-            <h1>NOSTALGIA 谱面目录</h1>
-            <p id="libraryStatus">Loading index</p>
-          </div>
-        </header>
-
-        <div class="search-area">
-          <label for="searchInput">歌曲搜索</label>
-          <div class="search-row">
-            <input id="searchInput" type="search" placeholder="搜索曲名、作者或 basename" autocomplete="off" />
-            <button id="searchButton" type="button">搜索</button>
-          </div>
-        </div>
-
-        <div id="songResults" class="song-results" aria-live="polite"></div>
-
-        <p id="statusText" class="status-text"></p>
-      </section>
-
-      <section class="preview-panel">
-        <div class="preview-toolbar">
-          <div class="preview-cover hidden">
-            <img id="previewCover" alt="" />
-          </div>
-          <div class="preview-info">
-            <strong id="previewTitle">No chart selected</strong>
-            <div class="preview-meta-row">
-              <span id="previewArtist"></span>
-              <span id="previewDifficulty" class="preview-chip"></span>
-            </div>
-          </div>
-          <div class="preview-actions">
-            <button id="listButton" type="button">目录</button>
-          </div>
-          <div id="previewMeta" class="preview-chart-stats"></div>
-        </div>
-        <div id="imageStage" class="image-stage">
-          <img id="chartImage" alt="" />
-          <div id="imageLoading" class="image-state hidden">谱面加载中</div>
-          <div id="imageError" class="image-state error hidden">图片不可用</div>
-          <div id="emptyState" class="empty-state">请选择谱面</div>
-        </div>
-      </section>
-    </main>
-
-    <script src="/static/app.js?v=20260527-r2-index"></script>
-  </body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>function openLegacyChart(){if(location.hash.startsWith("#/chart/"))location.replace("viewer.html"+location.hash)}openLegacyChart();window.addEventListener("hashchange",openLegacyChart)</script><title>NOSTALGIA · 分段表</title><link rel="stylesheet" href="atlas/style.css"><script defer src="atlas/catalog.js"></script><script defer src="atlas/scores.js"></script><script defer src="atlas/app.js"></script></head>
+<body data-viewer="viewer.html"><header><div class="bar frame"><div class="brand"><span class="piano" aria-hidden="true"></span><span>NOSTALGIA</span><i></i><small>分段表</small></div><div class="barActions"><a class="libraryLink" href="viewer.html">谱面目录</a><button id="importButton" class="primary"><span aria-hidden="true">↑</span> 导入成绩</button></div></div></header>
+<main class="frame"><div class="hero"><section><div class="switcher" aria-label="选择分表"><button data-table="0">990 表</button><button data-table="1">95 表</button></div><h1><span id="heroNumber">990</span> 分段表</h1></section>
+<section class="summary"><div class="summaryTop"><strong>全表达标率</strong><span id="scoreSource">未导入成绩</span></div><div class="stat"><strong id="percent">0%</strong><span id="fraction"></span></div><div class="meter"><i id="progress"></i></div><p id="coverage"></p></section></div>
+<section class="controls"><div class="toolrow"><div class="targets"><span class="label">目标分数</span><div class="seg" id="targets"><button data-goal="950000">95 万</button><button data-goal="990000">99 万</button><button data-goal="1000000">100 万</button></div></div><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索曲名、作者" aria-label="搜索曲名、作者"></label><select id="difficulty" aria-label="谱面难度"><option value="">全部难度</option><option>Expert</option><option>Real</option></select><select id="status" aria-label="成绩状态"><option value="">全部状态</option><option value="pass">已达标</option><option value="below">未达标（有成绩）</option><option value="none">无成绩</option></select></div></div><nav id="jump" aria-label="跳转至档位"></nav></section>
+<div class="key"><span id="shown"></span><div><span><i class="eDot"></i>Expert</span><span><i class="rDot"></i>Real</span><span><b>✓</b> 达标</span></div></div><div id="tiers"></div></main>
+<dialog id="detail"><button type="button" class="close" aria-label="关闭">×</button><div id="detailBody"></div></dialog>
+<dialog id="importDialog"><button type="button" class="close" aria-label="关闭">×</button><h2>导入本地成绩</h2><p class="muted">两张分表共用一份成绩。重复谱面取最高分，导入后会替换当前成绩，并保存在此浏览器中。</p><label class="fileBox">选择成绩文件<input type="file" id="file" accept=".csv,.json,application/json,text/csv"></label><p class="muted">支持 UTF-8 CSV 或 JSON。每条记录需要歌曲代码 <code>code</code>（或曲名 <code>title</code>）、难度 <code>diff</code> 和整数分数 <code>score</code>。</p><pre>title,diff,score
+女神の微睡,Expert,990000
+女神の微睡,Real,950000</pre><div id="report" role="status" aria-live="polite"></div></dialog><footer class="frame">NOSTALGIA</footer></body></html>

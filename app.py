@@ -65,6 +65,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="NOSTALGIA Chart Render API", version="0.1.0")
 app.mount("/outputs", StaticFiles(directory=str(OUTPUT_DIR)), name="outputs")
+app.mount("/atlas", StaticFiles(directory=str(PUBLIC_DIR / "atlas")), name="atlas")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.mount("/charts", StaticFiles(directory=str(PUBLIC_DIR / "charts")), name="charts")
 app.mount("/charts_chartonly", StaticFiles(directory=str(PUBLIC_DIR / "charts_chartonly")), name="charts_chartonly")
@@ -204,6 +205,11 @@ def run_render_job(job_id: str, request: RenderRequest, cache_key: str, output_p
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(PUBLIC_DIR / "index.html")
+
+
+@app.get("/viewer.html")
+def viewer() -> FileResponse:
+    return FileResponse(PUBLIC_DIR / "viewer.html")
 
 
 @app.get("/chart_index.json")
